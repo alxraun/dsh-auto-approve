@@ -374,6 +374,18 @@ test('missing tool arguments still classify from the remaining evidence', async 
   assert.equal(evidence.justification, request.reason)
 })
 
+test('classifier requests use the dsh 0.3 one-shot user input shape', async () => {
+  const app = harness()
+  assert.deepEqual(await app.run(), { result: 'allowed-once', nextCalls: 0 })
+  const [message] = app.lastLlmOptions.messages
+  assert.deepEqual(Object.keys(message).sort(), ['content', 'role'])
+  assert.equal(message.role, 'user')
+  assert.equal(message.source, undefined)
+  assert.equal(message.id, undefined)
+  assert.equal(message.content[0].type, 'text')
+  assert.equal(JSON.parse(message.content[0].text).command, 'npm install left-pad')
+})
+
 test('write scope detection handles normalized paths and no-space redirections', () => {
   for (const command of ['echo x > ../other/file', 'echo x>/etc/x', 'printf x>>/etc/x', 'touch /etc/x', 'mkdir -p /etc/x']) {
     assert.notEqual(findOutsideWorkspaceWrite(command, '/workspace/project'), undefined, command)

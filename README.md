@@ -324,7 +324,7 @@ DeepSeek Harness 的 Permissions 选择器尚未提供自定义预设图标 API�
 | 读会话事件 | `session.events` | `session.snapshotEvents()` |
 | 解析当前权限档 | `permissionPresets.current(events)` | `permissionPresets.current(session)` |
 
-dsh **0.1.7** 起还有一处不兼容无法靠特性探测化解：`auto` 成为官方 Auto review 的保留档位名。0.7.0 起本插件改用 `sandboxed-auto`，因此可在 0.1.2 之前到 0.2.x 的全部宿主上运行；0.6.x 及更早版本不能用于 dsh 0.1.7+，升级步骤见[从 0.6.x 升级](#从-06x-升级)。
+dsh **0.1.7** 起还有一处不兼容无法靠特性探测化解：`auto` 成为官方 Auto review 的保留档位名。0.7.0 起本插件改用 `sandboxed-auto`，因此可在 0.1.2 之前到 0.2.x 的全部宿主上运行；本 fork 已适配 **dsh 0.3.0-rc.4**（已通过单元测试与隔离 profile 的宿主加载验证）；0.6.x 及更早版本不能用于 dsh 0.1.7+，升级步骤见[从 0.6.x 升级](#从-06x-升级)。
 
 本 bundle 为插入 `sandboxed-auto` 会整体重述权限预设表，而不是增量追加。未来 `dsh-base` 若新增、重命名或调整权限档，已安装版本不会自动继承这些变化；升级 dsh 时应重新核对并更新 patch，具体步骤见[验收文档](./docs/ACCEPTANCE.md)。
 
@@ -404,4 +404,3 @@ npm run tune -- [--extra-danger-pattern '...'] /path/to/session.jsonl [...]
 ```
 
 发布前以及每次升级 DeepSeek Harness 后，请按[验收文档](./docs/ACCEPTANCE.md)完成静态、单元与真机检查。
-

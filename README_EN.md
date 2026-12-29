@@ -325,7 +325,7 @@ The plugin supports the session APIs from both before and after dsh 0.1.2, selec
 | Reading session events | `session.events` | `session.snapshotEvents()` |
 | Resolving the current preset | `permissionPresets.current(events)` | `permissionPresets.current(session)` |
 
-From dsh **0.1.7** there is one more incompatibility that feature detection cannot absorb: `auto` becomes the reserved preset name of the official Auto review. From 0.7.0 this plugin uses `sandboxed-auto`, so it runs on every host from before 0.1.2 through 0.2.x; 0.6.x and earlier cannot be used with dsh 0.1.7+ — see [Upgrading from 0.6.x](#upgrading-from-06x).
+From dsh **0.1.7** there is one more incompatibility that feature detection cannot absorb: `auto` becomes the reserved preset name of the official Auto review. From 0.7.0 this plugin uses `sandboxed-auto`, so it runs on every host from before 0.1.2 through 0.2.x; this fork is adapted to **dsh 0.3.0-rc.4** (unit tests and isolated-profile host load verified), and 0.6.x and earlier cannot be used with dsh 0.1.7+ — see [Upgrading from 0.6.x](#upgrading-from-06x).
 
 To insert `sandboxed-auto`, this bundle restates the complete permission preset table rather than appending one entry. If a future `dsh-base` release adds, renames, or changes presets, an installed release will not inherit those changes automatically. Recheck and update the patch whenever dsh is upgraded; see the [acceptance guide](./docs/ACCEPTANCE.md).
 

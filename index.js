@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from 'node:crypto'
+import { createHash } from 'node:crypto'
 import path from 'node:path'
 import os from 'node:os'
 import Schema from '@deepseek-ai/schemastery'
@@ -1115,13 +1115,13 @@ function renderReport(reportBySession, sessionId) {
   return lines.join('\n')
 }
 
-function createUserMessage(text) {
+function createRequestUserInput(text) {
+  // dsh 0.3 classifies one-shot model inputs as `RequestUserInput`: a bare
+  // `{ role, content }` pair with no durable message identity or source.
   const block = Object.freeze({ type: 'text', text })
   return Object.freeze({
-    id: randomUUID(),
     role: 'user',
     content: Object.freeze([block]),
-    source: Object.freeze({ kind: 'plugin', plugin: 'dsh-auto-approve' }),
   })
 }
 
@@ -1278,7 +1278,7 @@ async function classify(ctx, req, config, evidence, lifetimeSignal, trackIterato
       () => timeoutController.abort(timeoutReason),
       config.timeoutMs,
     )
-    const message = createUserMessage(JSON.stringify(evidence))
+    const message = createRequestUserInput(JSON.stringify(evidence))
     const options = Object.freeze({
       provider: selection.provider,
       model: selection.model,
